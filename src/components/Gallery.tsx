@@ -15,7 +15,9 @@ export function Gallery() {
       <div className="gallery-grid">
         {galleryItems.map((item) => (
           <figure key={item.caption} className="reveal">
-            <img src={item.image} alt={item.alt} loading="lazy" />
+            <div className="g-img">
+              <img src={item.image} alt={item.alt} loading="lazy" />
+            </div>
             <figcaption>{item.caption}</figcaption>
           </figure>
         ))}
