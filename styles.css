@@ -1,0 +1,763 @@
+/* ============ SOHO — Interior Design Studio ============ */
+
+:root {
+  --cream: #efeae2;
+  --cream-soft: #f4f0e9;
+  --ink: #1c1a17;
+  --ink-soft: #3a362f;
+  --taupe: #8a8378;
+  --line: rgba(28, 26, 23, 0.14);
+  --dark: #15130f;
+  --dark-text: #d8d2c6;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Inter", -apple-system, Helvetica, Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- shared bits ---------- */
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1.4rem;
+}
+
+.eyebrow.light {
+  color: var(--taupe);
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 1.05rem 1.6rem;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.btn-dark:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.text-link {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.3s ease;
+}
+
+.text-link:hover {
+  opacity: 0.55;
+}
+
+.text-link.light {
+  color: var(--dark-text);
+  border-bottom-color: var(--taupe);
+}
+
+.arrow {
+  font-family: var(--sans);
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+a:hover .arrow,
+.btn-dark:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.6rem 3.5rem;
+  transition:
+    background 0.4s ease,
+    padding 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(239, 234, 226, 0.92);
+  backdrop-filter: blur(12px);
+  padding: 1rem 3.5rem;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.logo {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  letter-spacing: 0.28em;
+}
+
+.main-nav {
+  display: flex;
+  gap: 2.8rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.main-nav a {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.header-cta {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(239, 234, 226, 0.92) 0%,
+    rgba(239, 234, 226, 0.55) 38%,
+    rgba(239, 234, 226, 0) 65%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 8rem 3.5rem 4rem;
+  max-width: 640px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 5.6rem);
+  margin-bottom: 1.8rem;
+}
+
+.hero-sub {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  max-width: 340px;
+  margin-bottom: 2.4rem;
+}
+
+.hero-pagination {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: var(--ink-soft);
+}
+
+.hero-pagination .line {
+  width: 56px;
+  height: 1px;
+  background: var(--ink-soft);
+  display: inline-block;
+}
+
+/* ---------- projects ---------- */
+
+.projects {
+  background: var(--cream-soft);
+  padding: 7rem 3.5rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.project-card .card-img {
+  overflow: hidden;
+  aspect-ratio: 4 / 4.4;
+  background: #e4ded3;
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+.card-meta {
+  padding-top: 1.1rem;
+}
+
+.card-meta h3 {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card-meta p {
+  font-size: 0.78rem;
+  color: var(--taupe);
+  margin-top: 0.3rem;
+}
+
+/* ---------- philosophy (dark) ---------- */
+
+.philosophy {
+  background: var(--dark);
+  color: var(--dark-text);
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  min-height: 70vh;
+}
+
+.philosophy-text {
+  padding: 6.5rem 4rem 6.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.philosophy-text h2 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  color: #f0ebe1;
+  margin-bottom: 1.6rem;
+}
+
+.philosophy-text p:not(.eyebrow) {
+  font-size: 0.9rem;
+  max-width: 380px;
+  margin-bottom: 2.2rem;
+  color: var(--taupe);
+}
+
+.philosophy-image {
+  overflow: hidden;
+}
+
+.philosophy-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- services ---------- */
+
+.services {
+  padding: 7rem 3.5rem;
+  background: var(--cream);
+}
+
+.service-list {
+  border-top: 1px solid var(--line);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 70px 1.1fr 1.4fr 40px;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.2rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.35s ease;
+  cursor: default;
+}
+
+.service-row:hover {
+  padding-left: 1rem;
+}
+
+.service-row .num {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--taupe);
+}
+
+.service-row h3 {
+  font-size: 1.45rem;
+}
+
+.service-row p {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  max-width: 480px;
+}
+
+.service-row .arrow {
+  font-size: 1.1rem;
+  justify-self: end;
+}
+
+/* ---------- gallery ---------- */
+
+.gallery {
+  padding: 7rem 3.5rem;
+  background: var(--cream);
+}
+
+.gallery-grid {
+  columns: 3;
+  column-gap: 1.6rem;
+}
+
+.gallery-grid figure {
+  break-inside: avoid;
+  margin: 0 0 1.6rem;
+  overflow: hidden;
+}
+
+.gallery-grid img {
+  width: 100%;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-grid figure:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-grid figcaption {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  padding-top: 0.7rem;
+}
+
+/* ---------- journal / studio strip ---------- */
+
+.journal {
+  background: var(--cream-soft);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+  padding: 7rem 3.5rem;
+}
+
+.journal-image {
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+}
+
+.journal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.journal-text h2 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  margin-bottom: 1.4rem;
+}
+
+.journal-text p:not(.eyebrow) {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  max-width: 460px;
+}
+
+.stats {
+  display: flex;
+  gap: 3.5rem;
+  margin-top: 2.8rem;
+}
+
+.stats strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stats span {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+/* ---------- newsletter ---------- */
+
+.newsletter {
+  padding: 7rem 3.5rem 6rem;
+  text-align: center;
+  background: var(--cream);
+}
+
+.newsletter h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  margin-bottom: 2.2rem;
+}
+
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-right: none;
+  background: transparent;
+  padding: 1.05rem 1.2rem;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.newsletter-form input::placeholder {
+  color: var(--taupe);
+}
+
+.fine-print {
+  font-size: 0.68rem;
+  color: var(--taupe);
+  margin-top: 1rem;
+}
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 4.5rem 3.5rem 3rem;
+  background: var(--cream);
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand p {
+  font-size: 0.7rem;
+  color: var(--taupe);
+  margin-top: 1.2rem;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 3rem;
+}
+
+.footer-cols h4 {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+.footer-cols a {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.65rem;
+  transition: opacity 0.25s ease;
+}
+
+.footer-cols a:hover {
+  opacity: 0.5;
+}
+
+/* ---------- reveal animations ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.delay-1 {
+  transition-delay: 0.12s;
+}
+.delay-2 {
+  transition-delay: 0.24s;
+}
+.delay-3 {
+  transition-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 960px) {
+  .site-header,
+  .site-header.scrolled {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .main-nav {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.2rem;
+    transform: none;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .main-nav.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .main-nav a {
+    font-size: 0.9rem;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+    z-index: 110;
+  }
+
+  .hero-content,
+  .projects,
+  .services,
+  .gallery,
+  .journal,
+  .newsletter,
+  .site-footer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .hero-pagination {
+    left: 1.5rem;
+  }
+
+  .hero-image::after {
+    background: rgba(239, 234, 226, 0.78);
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .gallery-grid {
+    columns: 1;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .philosophy {
+    grid-template-columns: 1fr;
+  }
+
+  .philosophy-text {
+    padding: 4.5rem 1.5rem;
+  }
+
+  .philosophy-image {
+    min-height: 320px;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .service-row .num,
+  .service-row .arrow {
+    display: none;
+  }
+
+  .journal {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .stats {
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
